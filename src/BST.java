@@ -32,23 +32,40 @@ public class BST {
     /**
      * Prints the provided ArrayList of nodes
      * in the form node1-node2-node3
+     *
      * @param nodes ArrayList of BSTNodes
      */
     public static void printNodes(ArrayList<BSTNode> nodes) {
-        for(int i=0; i<nodes.size()-1; i++) {
+        for (int i = 0; i < nodes.size() - 1; i++) {
             System.out.print(nodes.get(i) + "-");
         }
-        System.out.println(nodes.get(nodes.size()-1));
+        System.out.println(nodes.get(nodes.size() - 1));
     }
 
     /**
      * A function that searches for a value in the tree
+     *
      * @param val integer value to search for
      * @return true if val is in the tree, false otherwise
      */
     public boolean search(int val) {
-        // TODO: Complete the search function
-        return false;
+        return recursiveSearch(val, root);
+
+    }
+
+    public boolean recursiveSearch(int value, BSTNode node) {
+        if (node == null) {
+            return false;
+        }
+        if (value == node.getVal()) {
+            return true;
+        }
+        if (node.getVal() < value) {
+            return recursiveSearch(value, node.getRight());
+        }
+        return recursiveSearch(value, node.getLeft());
+
+
     }
 
     /**
@@ -56,25 +73,57 @@ public class BST {
      */
     public ArrayList<BSTNode> getInorder() {
         // TODO: Complete inorder traversal
-        return null;
+        ArrayList<BSTNode> inOrder = new ArrayList<>();
+        recursiveInOrder(root, inOrder);
+        return inOrder;
     }
+
+    public void recursiveInOrder(BSTNode node, ArrayList<BSTNode> list) {
+        if(node == null){
+            return;
+        }
+        recursiveInOrder(node.getLeft(), list);
+        list.add(node);
+        recursiveInOrder(node.getRight(), list);
+    }
+
 
     /**
      * @return ArrayList of BSTNodes in preorder
      */
     public ArrayList<BSTNode> getPreorder() {
-        // TODO: Complete preorder traversal
-        return null;
+        ArrayList<BSTNode> preOrder = new ArrayList<>();
+        recursivePreOrder(root, preOrder);
+        return preOrder;
     }
 
+    public void recursivePreOrder(BSTNode node, ArrayList<BSTNode> list) {
+        if(node == null){
+            return;
+        }
+
+        list.add(node);
+        recursivePreOrder(node.getLeft(), list);
+        recursivePreOrder(node.getRight(), list);
+    }
     /**
      * @return ArrayList of BSTNodes in postorder
      */
     public ArrayList<BSTNode> getPostorder() {
-        // TODO: Complete postorder traversal
-        return null;
+        ArrayList<BSTNode> postOrder = new ArrayList<>();
+        recursivePostorder(root, postOrder);
+        return postOrder;
     }
 
+    public void recursivePostorder(BSTNode node, ArrayList<BSTNode> list) {
+        if(node == null){
+            return;
+        }
+
+        recursivePostorder(node.getLeft(), list);
+        recursivePostorder(node.getRight(), list);
+        list.add(node);
+    }
     /**
      * Inserts the given integer value to the tree
      * if it does not already exist. Modifies the
@@ -82,8 +131,28 @@ public class BST {
      * @param val The value ot insert
      */
     public void insert(int val) {
-        // TODO: Complete insert
+        findPlace(val, root);
     }
+
+    private void findPlace(int val, BSTNode node) {
+        if(val > node.getVal()) {
+            if(node.getRight() == null) {
+                node.setRight(new BSTNode(val));
+            }
+            else {
+                findPlace(val, node.getRight());
+            }
+        }
+        else if(val < node.getVal()) {
+            if (node.getLeft() == null) {
+                node.setLeft(new BSTNode(val));
+            }
+            else {
+                findPlace(val, node.getLeft());
+            }
+        }
+    }
+
 
     /**
      * Determines if the current BST is
